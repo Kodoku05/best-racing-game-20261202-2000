@@ -1,0 +1,155 @@
+[
+  {
+    "track": "Harbor Loop",
+    "car": "Dart",
+    "pass": true,
+    "position": 1,
+    "total": "1:03.92",
+    "best": "0:20.12",
+    "fastestAI": "0:20.78",
+    "topSpeed": 220,
+    "laps": 3,
+    "steps": 8127,
+    "events": {
+      "laps": 3,
+      "slips": 4,
+      "driftCharged": false
+    }
+  },
+  {
+    "track": "Harbor Loop",
+    "car": "Hammer",
+    "pass": true,
+    "position": 1,
+    "total": "1:05.42",
+    "best": "0:20.48",
+    "fastestAI": "0:20.72",
+    "topSpeed": 214,
+    "laps": 3,
+    "steps": 8308,
+    "events": {
+      "laps": 3,
+      "slips": 2,
+      "driftCharged": true
+    }
+  },
+  {
+    "track": "Harbor Loop",
+    "car": "Wasp",
+    "pass": true,
+    "position": 1,
+    "total": "1:05.42",
+    "best": "0:20.42",
+    "fastestAI": "0:21.01",
+    "topSpeed": 235,
+    "laps": 3,
+    "steps": 8308,
+    "events": {
+      "laps": 3,
+      "slips": 3,
+      "driftCharged": true
+    }
+  },
+  {
+    "track": "Serpent Ridge",
+    "car": "Dart",
+    "pass": true,
+    "position": 1,
+    "total": "1:20.73",
+    "best": "0:25.83",
+    "fastestAI": "0:27.43",
+    "topSpeed": 201,
+    "laps": 3,
+    "steps": 10145,
+    "events": {
+      "laps": 3,
+      "slips": 2,
+      "driftCharged": true
+    }
+  },
+  {
+    "track": "Serpent Ridge",
+    "car": "Hammer",
+    "pass": true,
+    "position": 1,
+    "total": "1:22.28",
+    "best": "0:26.59",
+    "fastestAI": "0:27.33",
+    "topSpeed": 201,
+    "laps": 3,
+    "steps": 10331,
+    "events": {
+      "laps": 3,
+      "slips": 2,
+      "driftCharged": true
+    }
+  },
+  {
+    "track": "Serpent Ridge",
+    "car": "Wasp",
+    "pass": true,
+    "position": 1,
+    "total": "1:24.66",
+    "best": "0:26.70",
+    "fastestAI": "0:27.58",
+    "topSpeed": 238,
+    "laps": 3,
+    "steps": 10616,
+    "events": {
+      "laps": 3,
+      "slips": 3,
+      "driftCharged": true
+    }
+  },
+  {
+    "track": "Cinder Yard",
+    "car": "Dart",
+    "pass": true,
+    "position": 1,
+    "total": "0:54.98",
+    "best": "0:17.16",
+    "fastestAI": "0:18.40",
+    "topSpeed": 200,
+    "laps": 3,
+    "steps": 7055,
+    "events": {
+      "laps": 3,
+      "slips": 2,
+      "driftCharged": true
+    }
+  },
+  {
+    "track": "Cinder Yard",
+    "car": "Hammer",
+    "pass": true,
+    "position": 1,
+    "total": "0:56.06",
+    "best": "0:17.56",
+    "fastestAI": "0:18.75",
+    "topSpeed": 198,
+    "laps": 3,
+    "steps": 7184,
+    "events": {
+      "laps": 3,
+      "slips": 3,
+      "driftCharged": true
+    }
+  },
+  {
+    "track": "Cinder Yard",
+    "car": "Wasp",
+    "pass": true,
+    "position": 1,
+    "total": "0:55.76",
+    "best": "0:17.37",
+    "fastestAI": "0:18.47",
+    "topSpeed": 200,
+    "laps": 3,
+    "steps": 7148,
+    "events": {
+      "laps": 3,
+      "slips": 2,
+      "driftCharged": true
+    }
+  }
+]

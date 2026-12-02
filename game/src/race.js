@@ -21,19 +21,35 @@ export class Race {
     this.time+=dt;
     for(const c of this.cars){const control=c===this.player&&!pilot?input:driveRacingLine(c,this,c===this.player);c.update(dt,control,this.track,this);this.updateProgress(c);}
     collideCars(this.cars,this);
-    this.order=[...this.cars].sort((a,b)=>(a.finished&&b.finished)?a.total-b.total:b.progress-a.progress);
+    this.order=[...this.cars].sort((a,b)=>a.finished&&b.finished?a.total-b.total:a.finished?-1:b.finished?1:b.progress-a.progress);
     const p=this.player;
     let drafting=false;
     for(const c of this.cars){if(c===p)continue;const dx=c.x-p.x,dy=c.y-p.y,along=dx*Math.cos(p.heading)+dy*Math.sin(p.heading),side=Math.abs(-dx*Math.sin(p.heading)+dy*Math.cos(p.heading));if(along>30&&along<160&&side<29&&p.speed>120&&Math.abs(c.heading-p.heading)<.4)drafting=true;}
     if(p.slipCooldown<=0){p.slip=Math.max(0,Math.min(1,p.slip+dt*(drafting?.55:-.2)));if(p.slip>=1){p.boostTime=1.4;p.slip=0;p.slipCooldown=3;this.flash='SLIPSTREAM!';this.flashTime=1.6;this.events.slips++;this.sound?.sfx('slip');}}
     if(p.boost>.05)this.events.driftCharged=true;
     for(const q of this.particles){q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;q.size+=q.smoke?dt*15:0;}this.particles=this.particles.filter(q=>q.life>0).slice(-400);
-    if(p.finished){this.phase='finished';this.sound?.sfx('finish');this.results=this.order.map(c=>({name:c.name,number:c.number,car:c.spec.name,total:c.finished?c.total:this.time+Math.max(0,this.track.length*3-c.progress)/Math.max(150,c.speed),best:Number.isFinite(c.best)?c.best:p.best,player:c===p}));}
+    if(p.finished){this.phase='finished';this.sound?.sfx('finish');this.finalizeResults();}
+  }
+  finalizeResults(){
+    // Complete the remaining field with the same physics so the table contains measured times.
+    const finishTime=this.time;let step=0;
+    while(this.cars.some(c=>!c.finished)&&step<120*60){
+      this.time+=1/120;
+      for(const c of this.cars)if(!c.finished){c.update(1/120,driveRacingLine(c,this),this.track,this);this.updateProgress(c);}
+      collideCars(this.cars.filter(c=>!c.finished),this);
+      if(step%120===0)this.particles=this.particles.slice(-150);
+      step++;
+    }
+    this.time=finishTime;
+    this.order=[...this.cars].sort((a,b)=>a.finished&&b.finished?a.total-b.total:a.finished?-1:b.finished?1:b.progress-a.progress);
+    this.results=this.order.map(c=>({name:c.name,number:c.number,car:c.spec.name,total:c.finished?c.total:Infinity,best:c.best,player:c===this.player}));
   }
   updateProgress(c){
+    if(c.finished)return;
     const t=this.track,near=t.nearest(c.x,c.y,c.index);let delta=near.s-c.previousS;if(delta<-t.length/2)delta+=t.length;if(delta>t.length/2)delta-=t.length;
     if(Math.abs(delta)<100)c.progress+=delta;c.previousS=near.s;
-    if(near.distance<t.width*.65){
+    const forward=c.vx*Math.cos(near.heading)+c.vy*Math.sin(near.heading);
+    if(near.distance<t.width*.65&&forward>=0){
       const gate=Math.floor(near.s/t.length*12);
       if(gate===c.nextGate){if(gate===0){if(c.checkpoint>=12){c.laps++;c.last=this.time-c.lapStart;c.best=Math.min(c.best,c.last);c.lapStart=this.time;c.checkpoint=0;if(c===this.player){this.events.laps++;this.flash=c.laps===3?'CHEQUERED FLAG':`LAP ${c.laps+1} / 3`;this.flashTime=2;this.sound?.sfx('lap');}if(c.laps>=3&&!c.finished){c.finished=true;c.total=this.time;}}
         else if(c.progress<100){c.lapStart=this.time;c.checkpoint=0;}

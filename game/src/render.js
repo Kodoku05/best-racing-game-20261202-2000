@@ -18,9 +18,9 @@ export class Renderer {
     this.drawScenery(race);
     this.drawTrack(race);
     for(const car of race.cars)this.drawTrail(car);
+    for(const q of race.particles){c.globalAlpha=q.life/q.max*(q.smoke?.4:1);c.fillStyle=q.color;if(q.smoke){c.beginPath();c.arc(q.x,q.y,q.size,0,Math.PI*2);c.fill();}else{c.save();c.translate(q.x,q.y);c.rotate(q.vx);c.fillRect(-q.size,-1,q.size*5,2);c.restore();}}c.globalAlpha=1;
     for(const car of race.cars.filter(car=>car!==p))this.drawCar(car,false);
     this.drawCar(p,true);
-    for(const q of race.particles){c.globalAlpha=q.life/q.max*(q.smoke?.4:1);c.fillStyle=q.color;if(q.smoke){c.beginPath();c.arc(q.x,q.y,q.size,0,Math.PI*2);c.fill();}else{c.save();c.translate(q.x,q.y);c.rotate(q.vx);c.fillRect(-q.size,-1,q.size*5,2);c.restore();}}c.globalAlpha=1;
     this.drawGantry(race);
     c.restore();
     if(p.speed>210&&race.phase!=='countdown')this.speedLines(race);
@@ -57,7 +57,7 @@ export class Renderer {
     text(c,'START / FINISH',-43,-w/2-25,12,'#e5e6c4',800,'right');
     for(let row=0;row<4;row++)for(let lane=0;lane<2;lane++){const x=-69-row*61,y=lane?36:-36;c.strokeStyle='#e1e2bb88';c.lineWidth=2;c.strokeRect(x-25,y-17,42,34);text(c,String(row*2+lane+1),x-38,y+4,9,'#dde8c0',600);}
     c.restore();
-    const q=t.pointAt(t.length*t.cornerAt,-w/2-68);c.save();c.translate(q.x,q.y);c.fillStyle='#162e32';rounded(c,-100,-21,200,44,4);c.fill();c.fillStyle='#d8fc72';c.fillRect(-100,-21,5,44);text(c,t.corner,0,-3,14,'#f1edd4',800,'center');text(c,'BRAKE  ›  ROTATE  ›  RELEASE',0,13,8,'#92b9aa',600,'center');c.restore();
+    const q=t.pointAt(t.length*t.cornerAt,w/2+130);c.save();c.translate(q.x,q.y);c.fillStyle='#162e32';rounded(c,-100,-21,200,44,4);c.fill();c.fillStyle='#d8fc72';c.fillRect(-100,-21,5,44);text(c,t.corner,0,-3,14,'#f1edd4',800,'center');text(c,'BRAKE  ›  ROTATE  ›  RELEASE',0,13,8,'#92b9aa',600,'center');c.restore();
     for(let i=1;i<12;i++){let s=t.pointAt(t.length*i/12,-w/2-25);c.fillStyle='#d5dfb0';c.fillRect(s.x-2,s.y-2,4,4);}
   }
   drawTrail(car){const c=this.ctx,a=car.trail;if(a.length<2)return;c.lineWidth=3.6;for(let side of [-1,1]){c.beginPath();for(let i=0;i<a.length;i++){let p=a[i],x=p.x-Math.sin(p.a)*side*10,y=p.y+Math.cos(p.a)*side*10;i?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle='#0a1a1e66';c.stroke();}}

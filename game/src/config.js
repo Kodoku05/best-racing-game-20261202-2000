@@ -6,7 +6,7 @@ export const CARS = [
   { name:'Wasp', label:'BORN TO GO SIDEWAYS', speed:345, accel:165, brake:280, grip:6.2, steer:2.65, mass:1, charge:2, shape:2, color:'#d8fc72', stats:[8,7,10] }
 ];
 export const TRACKS = [
-  { name:'Harbor Loop', subtitle:'HIGH SPEED / LATE BRAKING', width:160, color:'#477563', corner:'ANCHOR HAIRPIN', points:[[0,0],[600,0],[950,180],[1000,480],[760,610],[1020,830],[680,1080],[100,1000],[-240,650],[-300,180],[-150,0]], cornerAt:.39 },
+  { name:'Harbor Loop', subtitle:'HIGH SPEED / LATE BRAKING', width:160, color:'#477563', corner:'ANCHOR HAIRPIN', points:[[0,0],[600,0],[950,180],[1000,480],[760,610],[1020,830],[680,1080],[100,1000],[-300,650],[-450,180],[-300,0],[-150,0]], cornerAt:.37 },
   { name:'Serpent Ridge', subtitle:'LINKED ESSES / FIND YOUR RHYTHM', width:148, color:'#6c795f', corner:'THE SWITCHBACK', points:[[0,0],[520,0],[850,180],[600,410],[940,650],[650,910],[320,680],[40,990],[-290,740],[-120,450],[-350,180],[-160,0]], cornerAt:.3 },
   { name:'Cinder Yard', subtitle:'TECHNICAL / PRECISION WINS', width:145, color:'#77725a', corner:'FOUNDRY CHICANE', points:[[0,0],[540,0],[830,180],[800,560],[540,780],[180,780],[-120,650],[-150,440],[110,300],[-140,180],[-160,0]], cornerAt:.71 }
 ];

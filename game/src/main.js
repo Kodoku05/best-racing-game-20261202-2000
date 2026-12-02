@@ -8,7 +8,7 @@ import { stageScene } from './shots.js';
 
 const canvas=document.getElementById('game'),renderer=new Renderer(canvas),sound=new SynthAudio(),input=new Input(canvas,()=>sound.start());
 const params=new URLSearchParams(location.search),selection={car:2,track:0},seed=Number(params.get('seed')||1);
-let race=new Race(0,2,seed,sound),screen='title',previous=0,accumulator=0;
+let race=new Race(Number(params.get('track')||0),Number(params.get('car')??2),seed,sound),screen='title',previous=0,accumulator=0;
 function start(){race=new Race(selection.track,selection.car,seed,sound);screen='race';sound.sfx('click');}
 function paint(dt=0,instant=false){renderer.draw(race,dt,instant);if(screen==='title')drawMenu(renderer.ctx,race,renderer,selection);else{drawHUD(renderer.ctx,race,sound.muted);if(race.phase==='finished')drawResults(renderer.ctx,race);if(race.phase==='paused')drawPause(renderer.ctx);}}
 function actions(){

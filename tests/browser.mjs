@@ -25,11 +25,12 @@ try{
   await mouse(100,500,'mousePressed');await mouse(100,500,'mouseReleased');await sleep(100);
   await mouse(600,630,'mousePressed');await mouse(600,630,'mouseReleased');await sleep(100);
   assert.equal(await evaluate('__game.race.phase'),'countdown');
-  await key('KeyW');await sleep(4300);assert.equal(await evaluate('__game.race.phase'),'racing');await sleep(700);await key('KeyW','keyUp');
+  await key('KeyW');for(let i=0;i<80;i++){if(await evaluate('__game.race.phase')==='racing')break;await sleep(200);}assert.equal(await evaluate('__game.race.phase'),'racing');await sleep(700);await key('KeyW','keyUp');
   assert.ok(await evaluate('__game.race.player.speed')>20,'keyboard throttle');
   await tap('KeyP');assert.equal(await evaluate('__game.race.phase'),'paused');
   const frozen=await evaluate('__game.race.time');await sleep(200);assert.equal(await evaluate('__game.race.time'),frozen);
   await tap('KeyM');assert.equal(await evaluate('__game.sound.muted'),true);
+  assert.equal(await evaluate('__game.sound.ctx.state'),'running','WebAudio starts on user gesture');
   await tap('KeyP');assert.equal(await evaluate('__game.race.phase'),'racing');
   await tap('KeyR');assert.equal(await evaluate('__game.race.phase'),'countdown');
   await evaluate('__game.race.phase="racing"');

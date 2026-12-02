@@ -4,7 +4,7 @@ function panel(c,x,y,w,h){c.fillStyle=COLORS.panel;rounded(c,x,y,w,h,10);c.fill(
 function label(c,s,x,y){text(c,s,x,y,10,'#91b3b2',700);}
 function bar(c,x,y,w,value,color){c.fillStyle='#e1f0c31c';rounded(c,x,y,w,5,2);c.fill();c.fillStyle=color;rounded(c,x,y,Math.max(0,w*clamp(value,0,1)),5,2);c.fill();}
 export function drawMinimap(c,race,x=1030,y=111,w=222,h=193){
-  panel(c,x,y,w,h);label(c,'CIRCUIT / LIVE',x+16,y+22);text(c,`${(race.track.length/1000).toFixed(2)} KM`,x+w-15,y+22,10,'#b6d5bb',700,'right');
+  panel(c,x,y,w,h);label(c,'CIRCUIT / LIVE',x+16,y+22);text(c,`${(race.track.length*.000194444).toFixed(2)} KM`,x+w-15,y+22,10,'#b6d5bb',700,'right');
   const t=race.track,b=t.bounds,scale=Math.min((w-51)/(b.maxX-b.minX),(h-68)/(b.maxY-b.minY)),ox=x+(w-(b.maxX-b.minX)*scale)/2,oy=y+45;
   const point=p=>({x:ox+(p.x-b.minX)*scale,y:oy+(p.y-b.minY)*scale});c.lineJoin='round';c.beginPath();t.samples.forEach((p,i)=>{const q=point(p);i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y);});c.closePath();c.strokeStyle='#73958d';c.lineWidth=9;c.stroke();c.strokeStyle='#2a4249';c.lineWidth=5;c.stroke();
   const st=point(t.at(0));c.fillStyle='#f2efd6';c.fillRect(st.x-2,st.y-5,4,10);
@@ -30,7 +30,7 @@ export function drawHUD(c,race,muted=false){
   }else if(race.flashTime>0&&race.phase!=='finished'){
     panel(c,471,123,338,47);text(c,race.flash,640,155,24,COLORS.lime,900,'center');
   }
-  if(p.drifting&&race.phase==='racing'){text(c,'SIDEWAYS. STILL FORWARD.',650,571,21,COLORS.lime,900,'center');text(c,`+${Math.round(p.boost*100)}% DRIFT ENERGY`,650,594,11,'#edf0d2',800,'center');}
+  if(p.drifting&&race.phase==='racing'){panel(c,440,620,420,58);text(c,'SIDEWAYS. STILL FORWARD.',650,645,21,COLORS.lime,900,'center');text(c,`+${Math.round(p.boost*100)}% DRIFT ENERGY`,650,666,11,'#edf0d2',800,'center');}
 }
 export function drawResults(c,race){
   c.fillStyle='#071d28a8';c.fillRect(249,110,770,548);panel(c,279,121,712,528);c.save();rounded(c,279,121,712,528,10);c.clip();for(let x=0;x<36;x++)for(let y=0;y<2;y++){c.fillStyle=(x+y)%2?'#172e35':'#e6ebd2';c.fillRect(279+x*20,121+y*13,20,13);}c.restore();

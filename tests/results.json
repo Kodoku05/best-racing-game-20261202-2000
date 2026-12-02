@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "checks": [
+    "clickable car and track selection",
+    "clickable race start",
+    "countdown advances",
+    "keyboard acceleration",
+    "mouse driving",
+    "pause freezes timer",
+    "mute toggles",
+    "restart from pause/race and finish",
+    "grass slows physics",
+    "drift charges",
+    "ordered checkpoint cut rejected",
+    "ordered checkpoint lap accepted",
+    "full race finish and slipstream"
+  ],
+  "physics": {
+    "roadSpeed": 193.70131641583953,
+    "grassSpeed": 136.77228184247116,
+    "driftCharge": 0.027000000000000003,
+    "cutRejected": true,
+    "checkpointLap": true
+  },
+  "selftest": {
+    "pass": true,
+    "position": 1,
+    "total": "1:05.42",
+    "best": "0:20.42",
+    "fastestAI": "0:21.01",
+    "topSpeed": 235,
+    "laps": 3,
+    "steps": 8308,
+    "events": {
+      "laps": 3,
+      "slips": 3,
+      "driftCharged": true
+    }
+  }
+}
